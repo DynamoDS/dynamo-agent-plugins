@@ -1,0 +1,36 @@
+{
+  "name": "dynamo-agent-plugins",
+  "owner": {
+    "name": "DynamoDS"
+  },
+  "metadata": {
+    "description": "Shared agent plugins for the DynamoDS org"
+  },
+  "plugins": [
+    {
+      "name": "dynamo-dotnet",
+      "source": "./plugins/dynamo-dotnet",
+      "description": "C#/.NET skills for writing, reviewing, and cleaning up code in the Dynamo codebase.",
+      "category": "development",
+      "keywords": [
+        "csharp",
+        "dotnet",
+        "code-review",
+        "refactoring"
+      ]
+    },
+    {
+      "name": "dynamo-ux",
+      "source": "./plugins/dynamo-ux",
+      "description": "UX design skills for planning flows, mapping to Weave Design System components, and generating Figma mockups for Dynamo.",
+      "category": "design",
+      "keywords": [
+        "ux",
+        "figma",
+        "weave",
+        "design-system",
+        "ui"
+      ]
+    }
+  ]
+}

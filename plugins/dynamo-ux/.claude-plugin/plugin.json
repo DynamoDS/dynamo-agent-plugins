@@ -1,0 +1,8 @@
+{
+  "name": "dynamo-ux",
+  "version": "2026.04.13",
+  "description": "UX design skills for planning flows, mapping to Weave Design System components, and generating Figma mockups for Dynamo.",
+  "author": {
+    "name": "DynamoDS"
+  }
+}

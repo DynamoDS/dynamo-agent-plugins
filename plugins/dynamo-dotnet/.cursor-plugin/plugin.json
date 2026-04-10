@@ -1,0 +1,8 @@
+{
+  "name": "dynamo-dotnet",
+  "version": "2026.04.10",
+  "description": "C#/.NET skills for writing, reviewing, and cleaning up code in the Dynamo codebase.",
+  "author": {
+    "name": "DynamoDS"
+  }
+}
