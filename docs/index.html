@@ -82,7 +82,7 @@
     .hero {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 48px 2rem 40px;
+      padding: 28px 2rem 24px;
       text-align: center;
     }
 
@@ -392,6 +392,77 @@
     .copy-btn i { font-size: 13px; }
     .copy-btn.copied { color: #3fb950; border-color: #3fb950; }
 
+    /* ── Setup tabs ──────────────────────────────── */
+
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: #444; color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+    .tab-panel { display: none; max-width: 560px; }
+    .tab-panel.active { display: block; }
+
+    .setup-step {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+    .setup-step:first-child { margin-top: 0; }
+
+    .setup-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .setup-list {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 1.4em;
+      margin-top: 6px;
+    }
+
+    /* ── Card install tabs ───────────────────────── */
+
+    .card-tab-panel { display: none; }
+    .card-tab-panel.active { display: block; }
+
+    .card-install-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .card-install-note code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      color: var(--text);
+    }
+
     @media (max-width: 600px) {
       .hero { padding: 32px 1.25rem 28px; }
       section { padding: 0 1.25rem 60px; }
@@ -430,14 +501,60 @@
 
 <hr />
 
-<section style="padding-top: 64px;">
-  <div style="margin-bottom: 32px;">
-    <div class="section-label">Get started</div>
-    <h2 class="get-started-heading">Add the marketplace</h2>
-    <p class="get-started-desc">Register the DynamoDS marketplace once, then install any plugin on demand.</p>
-    <div class="code-wrap">
-      <div class="code-block">/plugin marketplace add DynamoDS/dynamo-agent-plugins</div>
-      <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+<section style="padding-top: 32px;">
+  <div style="margin-bottom: 24px;">
+    <div class="tab-bar" id="setup-tabs">
+      <button class="tab-btn active" data-tab="claude"><i class="fa-solid fa-terminal"></i> Claude Code</button>
+      <button class="tab-btn" data-tab="copilot"><i class="fa-brands fa-github"></i> GitHub Copilot</button>
+      <button class="tab-btn" data-tab="vscode"><i class="fa-solid fa-code"></i> VS Code</button>
+      <button class="tab-btn" data-tab="cursor"><i class="fa-solid fa-arrow-pointer"></i> Cursor</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-claude">
+      <div class="setup-step">Add marketplace</div>
+      <div class="code-wrap">
+        <div class="code-block">/plugin marketplace add DynamoDS/dynamo-agent-plugins</div>
+        <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+      </div>
+      <p class="setup-note" style="margin-top:12px;"><a href="https://code.claude.com/docs/en/plugin-marketplaces" target="_blank" rel="noopener" style="color:var(--accent);">Plugin documentation ↗</a></p>
+    </div>
+
+    <div class="tab-panel" id="tab-copilot">
+      <div class="setup-step">Add marketplace</div>
+      <div class="code-wrap">
+        <div class="code-block">copilot plugin marketplace add DynamoDS/dynamo-agent-plugins</div>
+        <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+      </div>
+      <p class="setup-note" style="margin-top:12px;"><a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-cli-plugins" target="_blank" rel="noopener" style="color:var(--accent);">Plugin documentation ↗</a></p>
+    </div>
+
+    <div class="tab-panel" id="tab-vscode">
+      <div class="setup-step">Option A — via marketplace setting</div>
+      <p class="setup-note">Add to your VS Code <code style="font-family:var(--mono);font-size:0.8em;">settings.json</code>:</p>
+      <div class="code-wrap" style="margin-top:8px;">
+        <div class="code-block">"chat.plugins.marketplaces": [
+  { "url": "https://github.com/DynamoDS/dynamo-agent-plugins" }
+]</div>
+        <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+      </div>
+      <p class="setup-note">Then install from the Extensions view using the <code style="font-family:var(--mono);font-size:0.8em;">@agentPlugins</code> filter.</p>
+      <div class="setup-step" style="margin-top:16px;">Option B — install directly from source</div>
+      <p class="setup-note">Open the Command Palette and run <strong>Chat: Install Plugin From Source</strong>, then point it at this repository.</p>
+      <p class="setup-note" style="margin-top:12px;"><a href="https://code.visualstudio.com/docs/copilot/customization/agent-plugins" target="_blank" rel="noopener" style="color:var(--accent);">Plugin documentation ↗</a></p>
+    </div>
+
+    <div class="tab-panel" id="tab-cursor">
+      <p class="setup-note" style="margin-bottom:12px;">Requires a <strong>Teams or Enterprise</strong> plan. An admin sets up the team marketplace once.</p>
+      <div class="setup-step">Admin setup (one-time)</div>
+      <ol class="setup-list">
+        <li>Go to <strong>Dashboard → Settings → Plugins</strong></li>
+        <li>Under <strong>Team Marketplaces</strong>, click <strong>Import</strong></li>
+        <li>Paste <code style="font-family:var(--mono);font-size:0.85em;">https://github.com/DynamoDS/dynamo-agent-plugins</code> and continue</li>
+        <li>Review the parsed plugins, set access groups if needed, then save</li>
+      </ol>
+      <div class="setup-step" style="margin-top:16px;">Developers</div>
+      <p class="setup-note">Open the marketplace panel in Cursor and install plugins from the DynamoDS marketplace.</p>
+      <p class="setup-note" style="margin-top:12px;"><a href="https://cursor.com/docs/plugins" target="_blank" rel="noopener" style="color:var(--accent);">Plugin documentation ↗</a></p>
     </div>
   </div>
 
@@ -465,7 +582,6 @@
   <div class="plugin-card-body">
     <div class="plugin-icon"><i class="fa-solid fa-code"></i></div>
     <div class="plugin-name">dynamo-dotnet</div>
-    <h3>Dynamo Dotnet</h3>
     <div class="plugin-meta">
       <span class="plugin-version">v2026.04.10</span>
       <div class="component-badges"><span class="component-badge skills"><i class="fa-solid fa-wand-magic-sparkles"></i> Skills</span></div>
@@ -474,9 +590,23 @@
     <div class="plugin-keywords"><span class="plugin-tag">csharp</span><span class="plugin-tag">dotnet</span><span class="plugin-tag">code-review</span><span class="plugin-tag">refactoring</span></div>
   </div>
   <div class="plugin-commands">
-    <div class="code-wrap">
-      <div class="code-block">/plugin install dynamo-dotnet@dynamo-agent-plugins</div>
-      <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+    <div class="card-tab-panel active" data-card-panel="claude">
+      <div class="code-wrap">
+        <div class="code-block">/plugin install dynamo-dotnet@dynamo-agent-plugins</div>
+        <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="card-tab-panel" data-card-panel="copilot">
+      <div class="code-wrap">
+        <div class="code-block">copilot plugin install dynamo-dotnet@dynamo-agent-plugins</div>
+        <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="card-tab-panel" data-card-panel="vscode">
+      <p class="card-install-note">Install from the Extensions view using the <code>@agentPlugins</code> filter, or run <strong>Chat: Install Plugin From Source</strong> in the Command Palette.</p>
+    </div>
+    <div class="card-tab-panel" data-card-panel="cursor">
+      <p class="card-install-note">Open the marketplace panel in Cursor and install from the DynamoDS marketplace. Requires Teams or Enterprise plan.</p>
     </div>
   </div>
 </div>
@@ -485,7 +615,6 @@
   <div class="plugin-card-body">
     <div class="plugin-icon"><i class="fa-solid fa-pen-ruler"></i></div>
     <div class="plugin-name">dynamo-ux</div>
-    <h3>User Discovery</h3>
     <div class="plugin-meta">
       <span class="plugin-version">v2026.04.13</span>
       <div class="component-badges"><span class="component-badge agents"><i class="fa-solid fa-robot"></i> Agents</span></div>
@@ -494,9 +623,23 @@
     <div class="plugin-keywords"><span class="plugin-tag">ux</span><span class="plugin-tag">figma</span><span class="plugin-tag">weave</span><span class="plugin-tag">design-system</span><span class="plugin-tag">ui</span></div>
   </div>
   <div class="plugin-commands">
-    <div class="code-wrap">
-      <div class="code-block">/plugin install dynamo-ux@dynamo-agent-plugins</div>
-      <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+    <div class="card-tab-panel active" data-card-panel="claude">
+      <div class="code-wrap">
+        <div class="code-block">/plugin install dynamo-ux@dynamo-agent-plugins</div>
+        <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="card-tab-panel" data-card-panel="copilot">
+      <div class="code-wrap">
+        <div class="code-block">copilot plugin install dynamo-ux@dynamo-agent-plugins</div>
+        <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="card-tab-panel" data-card-panel="vscode">
+      <p class="card-install-note">Install from the Extensions view using the <code>@agentPlugins</code> filter, or run <strong>Chat: Install Plugin From Source</strong> in the Command Palette.</p>
+    </div>
+    <div class="card-tab-panel" data-card-panel="cursor">
+      <p class="card-install-note">Open the marketplace panel in Cursor and install from the DynamoDS marketplace. Requires Teams or Enterprise plan.</p>
     </div>
   </div>
 </div>
@@ -607,6 +750,26 @@ filterClear.addEventListener('click', () => {
 
 // ── search ────────────────────────────────────────────────────────────────────
 searchInput.addEventListener('input', () => { searchQuery = searchInput.value; updateCards(); });
+
+// ── card install tabs (controlled by global tool tab) ─────────────────────────
+function switchCardTabs(tool) {
+  document.querySelectorAll('.plugin-card').forEach(card => {
+    card.querySelectorAll('.card-tab-panel').forEach(p => p.classList.remove('active'));
+    const panel = card.querySelector('[data-card-panel="' + tool + '"]');
+    if (panel) panel.classList.add('active');
+  });
+}
+
+// ── setup tabs ────────────────────────────────────────────────────────────────
+document.querySelectorAll('#setup-tabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#setup-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    switchCardTabs(btn.dataset.tab);
+  });
+});
 
 // ── init ──────────────────────────────────────────────────────────────────────
 updateCards();

@@ -16,11 +16,11 @@ A plugin is a self-contained directory that can bundle any combination of compon
 | **Executables** | Binaries added to the Bash tool's `PATH` |
 | **Settings** | Default configuration applied when the plugin is enabled |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add or extend plugins.
-
 ## Usage
 
 ### Claude Code
+
+> 📖 [Plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces)
 
 **1. Add the marketplace (one-time setup):**
 
@@ -56,6 +56,8 @@ claude --plugin-dir /path/to/dynamo-agent-plugins
 
 ### GitHub Copilot CLI
 
+> 📖 [Plugin documentation](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-cli-plugins)
+
 **1. Add the marketplace (one-time setup):**
 
 ```shell
@@ -76,6 +78,8 @@ copilot plugin update dynamo-dotnet
 
 ### VS Code
 
+> 📖 [Plugin documentation](https://code.visualstudio.com/docs/copilot/customization/agent-plugins)
+
 **Option A — via marketplace setting:**
 
 Add to your VS Code `settings.json`:
@@ -93,6 +97,8 @@ Then install from the Extensions view using the `@agentPlugins` filter.
 Open the Command Palette and run **Chat: Install Plugin From Source**, then point it at this repository.
 
 ### Cursor
+
+> 📖 [Plugin documentation](https://cursor.com/docs/plugins)
 
 Requires a Teams or Enterprise plan. An admin sets up the team marketplace once, after which developers can install plugins from the marketplace panel.
 

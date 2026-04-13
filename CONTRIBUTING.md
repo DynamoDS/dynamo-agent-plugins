@@ -2,7 +2,7 @@
 
 ## Plugin format
 
-A plugin is a self-contained directory under `plugins/<plugin-name>/`. Claude Code auto-discovers components from their default locations, with `plugin.json` providing metadata and optional path overrides.
+A plugin is a self-contained directory under `plugins/<plugin-name>/`. Supported tools auto-discover components from their default locations, with `plugin.json` providing metadata and optional path overrides.
 
 ```txt
 plugins/
@@ -26,13 +26,15 @@ plugins/
 
 Both `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` use the same format. Required fields: `name`, `description`. Optional: `version`, `homepage`, `repository`, `license`, `keywords`, `userConfig`, and component path overrides. See the [Claude plugins reference](https://code.claude.com/docs/en/plugins-reference) and [Cursor plugins reference](https://cursor.com/docs/plugins) for full schema details.
 
+> **VS Code & GitHub Copilot CLI** share the `.claude-plugin/plugin.json` manifest — no separate manifest file is needed for those tools.
+
 ---
 
 ## Updating the marketplace manifest
 
-`.claude-plugin/marketplace.json` is maintained manually.
+`.claude-plugin/marketplace.json` and `.cursor-plugin/marketplace.json` are maintained manually.
 
-- **New plugin**: add an entry to the `plugins` array with `name`, `source` (e.g. `"./plugins/<plugin-name>"`), `description`, `category`, and `keywords`.
+- **New plugin**: add an entry to the `plugins` array in both files with `name`, `source` (e.g. `"./plugins/<plugin-name>"`), `description`, `category`, and `keywords`.
 
 See the [plugin marketplaces reference](https://code.claude.com/docs/en/plugin-marketplaces) for the full `marketplace.json` schema.
 
@@ -52,6 +54,6 @@ Open `docs/index.html` in a browser to preview. The script runs automatically on
 ## Pull request checklist
 
 - [ ] Plugin placed under `plugins/<plugin-name>/` with `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`
-- [ ] New plugin added to `.claude-plugin/marketplace.json` and `.cursor-plugin/marketplace.json`
+- [ ] New plugin added to `.claude-plugin/marketplace.json` **and** `.cursor-plugin/marketplace.json`
 - [ ] `version` in `.claude-plugin/plugin.json` is set and up to date
 - [ ] `build_site.py` run locally (or let CI handle it on merge)
