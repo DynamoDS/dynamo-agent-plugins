@@ -31,6 +31,19 @@
         "design-system",
         "ui"
       ]
+    },
+    {
+      "name": "autodesk-dynamo-mcp",
+      "source": "./plugins/autodesk-dynamo-mcp",
+      "description": "Connects to the Dynamo MCP server for querying nodes, packages, and workspace data.",
+      "category": "integration",
+      "keywords": [
+        "dynamo",
+        "mcp",
+        "nodes",
+        "packages",
+        "workspace"
+      ]
     }
   ]
 }
