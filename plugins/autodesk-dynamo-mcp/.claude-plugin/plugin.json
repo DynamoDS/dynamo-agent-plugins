@@ -1,0 +1,8 @@
+{
+  "name": "autodesk-dynamo-mcp",
+  "version": "2026.04.15",
+  "description": "Connects to the Dynamo MCP server for querying nodes, packages, and workspace data.",
+  "author": {
+    "name": "DynamoDS"
+  }
+}

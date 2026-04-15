@@ -570,7 +570,7 @@
     </div>
     <div class="toolbar-row">
       <span class="toolbar-label">Tags</span>
-      <div id="keyword-tags" style="display:flex;flex-wrap:wrap;gap:6px;"><span class="plugin-tag">csharp</span><span class="plugin-tag">dotnet</span><span class="plugin-tag">code-review</span><span class="plugin-tag">refactoring</span><span class="plugin-tag">ux</span><span class="plugin-tag">figma</span><span class="plugin-tag">weave</span><span class="plugin-tag">design-system</span><span class="plugin-tag">ui</span></div>
+      <div id="keyword-tags" style="display:flex;flex-wrap:wrap;gap:6px;"><span class="plugin-tag">csharp</span><span class="plugin-tag">dotnet</span><span class="plugin-tag">code-review</span><span class="plugin-tag">refactoring</span><span class="plugin-tag">ux</span><span class="plugin-tag">figma</span><span class="plugin-tag">weave</span><span class="plugin-tag">design-system</span><span class="plugin-tag">ui</span><span class="plugin-tag">dynamo</span><span class="plugin-tag">mcp</span><span class="plugin-tag">nodes</span><span class="plugin-tag">packages</span><span class="plugin-tag">workspace</span></div>
       <button id="filter-clear" class="clear-btn" style="display:none;">✕ clear</button>
     </div>
   </div>
@@ -632,6 +632,39 @@
     <div class="card-tab-panel" data-card-panel="copilot">
       <div class="code-wrap">
         <div class="code-block">copilot plugin install dynamo-ux@dynamo-agent-plugins</div>
+        <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="card-tab-panel" data-card-panel="vscode">
+      <p class="card-install-note">Install from the Extensions view using the <code>@agentPlugins</code> filter, or run <strong>Chat: Install Plugin From Source</strong> in the Command Palette.</p>
+    </div>
+    <div class="card-tab-panel" data-card-panel="cursor">
+      <p class="card-install-note">Open the marketplace panel in Cursor and install from the DynamoDS marketplace. Requires Teams or Enterprise plan.</p>
+    </div>
+  </div>
+</div>
+
+<div class="plugin-card" data-types="mcp" data-keywords="dynamo,mcp,nodes,packages,workspace">
+  <div class="plugin-card-body">
+    <div class="plugin-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+    <div class="plugin-name">autodesk-dynamo-mcp</div>
+    <div class="plugin-meta">
+      <span class="plugin-version">v2026.04.15</span>
+      <div class="component-badges"><span class="component-badge mcp"><i class="fa-solid fa-server"></i> MCP</span></div>
+    </div>
+    <p>Connects to the Dynamo MCP server for querying nodes, packages, and workspace data.</p>
+    <div class="plugin-keywords"><span class="plugin-tag">dynamo</span><span class="plugin-tag">mcp</span><span class="plugin-tag">nodes</span><span class="plugin-tag">packages</span><span class="plugin-tag">workspace</span></div>
+  </div>
+  <div class="plugin-commands">
+    <div class="card-tab-panel active" data-card-panel="claude">
+      <div class="code-wrap">
+        <div class="code-block">/plugin install autodesk-dynamo-mcp@dynamo-agent-plugins</div>
+        <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="card-tab-panel" data-card-panel="copilot">
+      <div class="code-wrap">
+        <div class="code-block">copilot plugin install autodesk-dynamo-mcp@dynamo-agent-plugins</div>
         <button class="copy-btn" aria-label="Copy"><i class="fa-regular fa-copy"></i></button>
       </div>
     </div>
