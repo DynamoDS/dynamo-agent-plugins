@@ -51,9 +51,19 @@ python scripts/build_site.py
 
 Open `docs/index.html` in a browser to preview. The script runs automatically on push via the `Build site` GitHub Actions workflow whenever anything under `plugins/` or `scripts/build_site.py` changes, and any updates to `docs/index.html` are committed back automatically.
 
+## Validating skills
+
+PRs are checked by the `Validate Skills` workflow, which runs [skill-validator](https://github.com/agent-ecosystem/skill-validator) in strict mode on every skill under `plugins/*/skills/` that changed. To run it locally:
+
+```sh
+go install github.com/agent-ecosystem/skill-validator/cmd/skill-validator@v1.5.5
+skill-validator check --strict plugins/<plugin-name>/skills/<skill-name>/
+```
+
 ## Pull request checklist
 
 - [ ] Plugin placed under `plugins/<plugin-name>/` with `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`
 - [ ] New plugin added to `.claude-plugin/marketplace.json` **and** `.cursor-plugin/marketplace.json`
 - [ ] `version` in `.claude-plugin/plugin.json` is set and up to date
 - [ ] `build_site.py` run locally (or let CI handle it on merge)
+- [ ] Skills pass `skill-validator check --strict`
