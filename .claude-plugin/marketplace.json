@@ -44,6 +44,19 @@
         "packages",
         "workspace"
       ]
+    },
+    {
+      "name": "dynamo-skills",
+      "source": "./plugins/dynamo-skills",
+      "description": "Shared workflow skills for the DynamoDS org: Jira tickets, PR descriptions, and skill authoring.",
+      "category": "workflow",
+      "keywords": [
+        "workflow",
+        "jira",
+        "pull-request",
+        "skills",
+        "automation"
+      ]
     }
   ]
 }

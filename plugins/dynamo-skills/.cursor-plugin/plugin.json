@@ -1,0 +1,11 @@
+{
+  "name": "dynamo-skills",
+  "version": "2026.04.13",
+  "description": "Shared workflow skills for the DynamoDS org: Jira tickets, PR descriptions, and skill authoring.",
+  "author": {
+    "name": "DynamoDS"
+  },
+  "repository": "https://github.com/DynamoDS/dynamo-agent-plugins",
+  "license": "MIT",
+  "keywords": ["workflow", "jira", "pull-request", "skills", "automation"]
+}
